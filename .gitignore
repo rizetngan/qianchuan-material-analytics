@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+test-results/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+config/accounts.json
+config/account-urls.json
+config/products.json
+playwright/.auth/
+
+# Collected data, exports and runtime state
+data/
+outputs/
+tmp/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+*.jsonl
+
+# Python OCR runtime
+.venv*/
+__pycache__/
+*.py[cod]
+
+# Operating system
+.DS_Store
+Thumbs.db

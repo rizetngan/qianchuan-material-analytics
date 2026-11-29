@@ -1,0 +1,9 @@
+[
+  {
+    "alias": "Example Account",
+    "accountId": "0000000000000000",
+    "usernameCredentialKey": "qianchuan/example/username",
+    "passwordCredentialKey": "qianchuan/example/password",
+    "acceptTerms": false
+  }
+]

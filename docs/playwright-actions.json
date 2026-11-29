@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "actions": [
+    {"id":"PW-01","title":"识别当前页面类型","symbol":"classifyPlatformUrl","source":"src/browser/qianchuan-driver.ts","before":"任意入口 URL","target":"URL hostname/path","after":"engine_login、engine_workspace 或 qianchuan_material"},
+    {"id":"PW-02","title":"恢复持久化登录会话","symbol":"ensureCookieSession","source":"src/browser/qianchuan-driver.ts","before":"当前页是登录页","target":"Cookie 自动恢复或目标 URL","after":"进入可继续导航的页面；失败则人工登录"},
+    {"id":"PW-03","title":"新建目标账户标签页","symbol":"openTargetAccountTab","source":"src/browser/qianchuan-driver.ts","before":"已有持久化 BrowserContext","target":"context.newPage() + 目标账户直达 URL","after":"目标账户页独立打开"},
+    {"id":"PW-04","title":"导航并校验素材分析页","symbol":"navigateToMaterialAnalysis","source":"src/browser/qianchuan-driver.ts","before":"入口页或账户直达页","target":"素材分析、视频素材、筛选和搜索框","after":"页面契约成立"},
+    {"id":"PW-05","title":"设置统计日期","symbol":"setDateRange","source":"src/browser/qianchuan-driver.ts","before":"素材分析页已就绪","target":"开始日期、结束日期和真实日历单元格","after":"页面日期与任务日期一致"},
+    {"id":"PW-06","title":"选择推商品或推直播","symbol":"selectFilter","source":"src/browser/qianchuan-driver.ts","before":"日期已设置","target":"可见筛选文本或 DOM 回退节点","after":"筛选变更已触发"},
+    {"id":"PW-07","title":"等待筛选结果稳定","symbol":"waitForFilterData","source":"src/browser/qianchuan-driver.ts","before":"筛选刚发生变化","target":"3 秒稳定窗口及“加载中”消失","after":"允许读取列表或导出"},
+    {"id":"PW-08","title":"导出原始素材表","symbol":"exportMaterials","source":"src/browser/qianchuan-driver.ts","before":"筛选结果已稳定","target":"唯一下载按钮","after":"收到 Download 并保存 raw 工作簿"},
+    {"id":"PW-09","title":"搜索素材 ID","symbol":"collectScripts","source":"src/browser/collector.ts","before":"采集页日期和筛选已就绪","target":"素材名称或 ID 搜索框、搜索提交控件","after":"目标素材行出现或进入平台无数据分支"},
+    {"id":"PW-10","title":"打开素材内容详情","symbol":"readScript","source":"src/browser/qianchuan-driver.ts","before":"目标素材行已定位","target":"列表行内“内容”入口","after":"内容详情面板打开"},
+    {"id":"PW-11","title":"读取脚本 DOM 并在平台无脚本时留存视频首帧","symbol":"readScript","source":"src/browser/qianchuan-driver.ts","before":"内容详情面板已打开","target":"“内容分析”标签、脚本/公式 DOM、详情内可播放视频","after":"DOM 成功；无视频为 platform_no_data；可播放视频保存 0.5 秒首帧并待用户决定；取帧技术失败为 retry"},
+    {"id":"PW-12","title":"关闭内容详情弹窗","symbol":"closeContentDialog","source":"src/browser/qianchuan-driver.ts","before":"单条素材处理完成或失败","target":"左上角关闭控件、几何回退或 Escape","after":"页面可处理下一条素材"}
+  ],
+  "edges": [
+    ["PW-01","PW-02"],["PW-02","PW-03"],["PW-03","PW-04"],["PW-04","PW-05"],["PW-05","PW-06"],["PW-06","PW-07"],["PW-07","PW-08"],["PW-07","PW-09"],["PW-09","PW-10"],["PW-10","PW-11"],["PW-11","PW-12"]
+  ]
+}
