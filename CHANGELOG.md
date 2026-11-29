@@ -1,3 +1,8 @@
+## 1.1.0
+
+- Add stable-release checks and user-confirmed protected Git updates.
+- Preserve credentials, local settings, data and exports.
+
 # Changelog
 
 ## 1.0.0

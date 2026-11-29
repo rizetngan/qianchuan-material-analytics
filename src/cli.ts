@@ -1,4 +1,7 @@
 import process from 'node:process';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { discoverPage } from './browser/discovery.js';
@@ -26,6 +29,13 @@ function arg(name: string): string | undefined {
 
 async function main(): Promise<void> {
   const command = process.argv[2] ?? 'preflight';
+  // Keep JSON workflow output on stdout unchanged; release notices are advisory.
+  try {
+    const helper = fileURLToPath(new URL('../scripts/release-update.mjs', import.meta.url));
+    const { stdout } = await promisify(execFile)(process.execPath, [helper, '--check'], { timeout: 6500, windowsHide: true });
+    const update = JSON.parse(stdout);
+    if (update.status === 'available') process.stderr.write('Update available: ' + update.latest + '. Approve and run npm run update -- ' + update.latest + ' before the next workflow.\n');
+  } catch { /* Offline or unavailable checks never block analysis. */ }
   if (command === 'discover') {
     const materialIds = (arg('--material-ids') ?? '').split(',').map(value => value.trim()).filter(Boolean);
     await discoverPage(arg('--url'), arg('--account') ?? 'discovery', materialIds);

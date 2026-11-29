@@ -1,0 +1,26 @@
+name: Publish workflow release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --check scripts/release-update.mjs
+      - run: node --test tests/release-update.test.mjs
+      - run: npm run build
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            Automatic stable-release checks and user-approved protected Git fast-forward updates.
+            Existing account configuration, browser sessions, local databases and output files are preserved.
+            The npm update command rebuilds the CLI automatically; retry the build if needed. GitHub source archives are provided.

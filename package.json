@@ -1,6 +1,6 @@
 {
   "name": "qianchuan-material-analytics",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A self-hosted toolkit for e-commerce creative data collection, video script extraction, product recognition, and performance analytics.",
   "type": "module",
   "license": "MPL-2.0",
@@ -23,7 +23,9 @@
     "check": "npm run build && npm test",
     "discover": "tsx src/cli.ts discover",
     "run-analysis": "tsx src/cli.ts run-analysis",
-    "workflow:generate": "node scripts/generate-playwright-workflow.mjs"
+    "workflow:generate": "node scripts/generate-playwright-workflow.mjs",
+    "update:check": "node scripts/release-update.mjs --check",
+    "update": "node scripts/release-update.mjs --apply"
   },
   "dependencies": {
     "better-sqlite3": "^11.10.0",

@@ -66,3 +66,7 @@ Before starting a run, confirm:
 - Include source account and material ID in cross-account reports.
 - Generate final Excel and HTML reports only when all configured account/filter units have completed.
 - Keep passwords and session secrets out of logs, screenshots, SQLite, JSONL, and exported workbooks.
+
+## Release checks
+
+At the start of a new work session run `npm run update:check` once. If an update is available, show the current and new versions and ask for explicit user approval. Apply only before a new workflow, when no collection/analysis is running, with `npm run update -- vX.Y.Z` using the exact approved tag. The npm update command installs dependencies and rebuilds automatically; if it reports updated_rebuild_required, retry npm ci and npm run build before restarting the CLI/agent. Never reset, force checkout, overwrite local configuration or move collected data. If blocked, continue on the existing version or review in a separate checkout.

@@ -4,7 +4,7 @@
 
 A local-first TypeScript workflow for authorized 巨量千川 accounts. It combines browser-based material export, script extraction, configurable product recognition, resumable processing and Excel / HTML reporting.
 
-[简体中文](README.zh-CN.md) · [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE) · [v1.0.0 release](https://github.com/rizetngan/qianchuan-material-analytics/releases/tag/v1.0.0) · [Installation](docs/installation.md) · [Architecture](docs/architecture.md) · [Playwright workflow](docs/playwright-workflow.md)
+[简体中文](README.zh-CN.md) · [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE) · [v1.1.0 release](https://github.com/rizetngan/qianchuan-material-analytics/releases/tag/v1.1.0) · [Installation](docs/installation.md) · [Architecture](docs/architecture.md) · [Playwright workflow](docs/playwright-workflow.md)
 
 ![QianChuan Material Analytics architecture](docs/analytics-architecture.svg)
 
@@ -175,3 +175,7 @@ npm run workflow:generate
 ## License
 
 First-party source code is licensed under [MPL-2.0](LICENSE). Original documentation text and diagrams are licensed under [CC BY 4.0](CONTENT-LICENSE). Platform UI screenshots, logos and third-party materials are excluded. Runtime dependency licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The v1.0.0 release and earlier tags retain their original MIT terms.
+
+## Workflow updates
+
+The CLI checks the latest stable release at startup; notices go to stderr so JSON output is unaffected. Manual check: `npm run update:check`. After explicit user approval and with no analysis running, run `npm run update -- vX.Y.Z` using the exact tag, ; the npm update command rebuilds automatically. If rebuild fails, retry `npm ci && npm run build`. Official Git clones use fast-forward only. Forks, local edits, divergent histories and protected paths are blocked rather than overwritten. Account configuration, browser profiles, SQLite databases, data and outputs are preserved.
