@@ -4,7 +4,7 @@
 
 QianChuan Material Analytics 是一套本地运行的 TypeScript 工作流，面向拥有合法访问权限的巨量千川账户。它将浏览器素材导出、脚本提取、商品识别、断点续跑和 Excel / HTML 报表串联起来。
 
-[English](README.md) · [安装说明](docs/installation.md) · [系统架构](docs/architecture.md) · [Playwright 工作流](docs/playwright-workflow.md)
+[English](README.md) · [v1.0.0 正式发布](https://github.com/rizetngan/qianchuan-material-analytics/releases/tag/v1.0.0) · [安装说明](docs/installation.md) · [系统架构](docs/architecture.md) · [Playwright 工作流](docs/playwright-workflow.md)
 
 ![千川素材数据分析架构图](docs/analytics-architecture.svg)
 
