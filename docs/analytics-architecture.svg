@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" role="img" aria-labelledby="title desc">
+<title id="title">QianChuan Material Analytics — data collection and performance reporting pipeline</title>
+<desc id="desc">An abstract diagram showing authorized QianChuan account sessions, raw material exports, script extraction, product recognition, local checkpoints and Excel and HTML analytics reports, with optional local OCR.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0e1c24"/><stop offset="1" stop-color="#142c34"/></linearGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#0f9b8e"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#020617" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1440" height="720" rx="30" fill="url(#bg)"/>
+<circle cx="1220" cy="160" r="250" fill="#14b8a6" opacity=".07"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+  <text x="72" y="82" fill="#5eead4" font-size="14" font-weight="700" letter-spacing="4">LOCAL DATA PIPELINE · MULTI-ACCOUNT · RESUMABLE</text>
+  <text x="72" y="154" fill="#f8fafc" font-size="54" font-weight="750" letter-spacing="-2">QianChuan Material Analytics</text>
+  <text x="76" y="198" fill="#cbd5e1" font-size="22">From authorized material pages to traceable creative performance reports.</text>
+  <g transform="translate(72 246)">
+    <rect width="200" height="46" rx="12" fill="#173f3d" stroke="#2dd4bf"/><text x="100" y="28" fill="#ccfbf1" text-anchor="middle" font-size="14" font-weight="700">01 · Account session</text>
+    <path d="M208 23H246" stroke="#7dd3c7" stroke-width="3"/><path d="M236 15L248 23L236 31" fill="none" stroke="#7dd3c7" stroke-width="3" stroke-linecap="round"/>
+    <rect x="254" width="200" height="46" rx="12" fill="#173f3d" stroke="#2dd4bf"/><text x="354" y="28" fill="#ccfbf1" text-anchor="middle" font-size="14" font-weight="700">02 · Material export</text>
+    <path d="M462 23H500" stroke="#7dd3c7" stroke-width="3"/><path d="M490 15L502 23L490 31" fill="none" stroke="#7dd3c7" stroke-width="3" stroke-linecap="round"/>
+    <rect x="508" width="200" height="46" rx="12" fill="#1e3a52" stroke="#60a5fa"/><text x="608" y="28" fill="#dbeafe" text-anchor="middle" font-size="14" font-weight="700">03 · Script extraction</text>
+    <path d="M716 23H754" stroke="#7dd3c7" stroke-width="3"/><path d="M744 15L756 23L744 31" fill="none" stroke="#7dd3c7" stroke-width="3" stroke-linecap="round"/>
+    <rect x="762" width="200" height="46" rx="12" fill="#1e3a52" stroke="#60a5fa"/><text x="862" y="28" fill="#dbeafe" text-anchor="middle" font-size="14" font-weight="700">04 · Product matching</text>
+    <path d="M970 23H1008" stroke="#7dd3c7" stroke-width="3"/><path d="M998 15L1010 23L998 31" fill="none" stroke="#7dd3c7" stroke-width="3" stroke-linecap="round"/>
+    <rect x="1016" width="200" height="46" rx="12" fill="#243b31" stroke="#86efac"/><text x="1116" y="28" fill="#dcfce7" text-anchor="middle" font-size="14" font-weight="700">05 · Enrichment</text>
+    <path d="M1224 23H1262" stroke="#7dd3c7" stroke-width="3"/><path d="M1252 15L1264 23L1252 31" fill="none" stroke="#7dd3c7" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="72" y="366" width="380" height="206" rx="18" fill="#172b35" stroke="#2dd4bf"/>
+    <text x="100" y="408" fill="#ccfbf1" font-size="20" font-weight="700">Collection &amp; evidence</text>
+    <g fill="#a9c5c9" font-size="14"><text x="102" y="448">Playwright persistent session</text><text x="102" y="478">Raw material export · material IDs</text><text x="102" y="508">DOM script / formula extraction</text></g>
+    <rect x="100" y="530" width="132" height="24" rx="12" fill="#254b49"/><text x="166" y="546" fill="#99f6e4" text-anchor="middle" font-size="11">AUTHORIZED ACCESS</text>
+    <rect x="474" y="366" width="410" height="206" rx="18" fill="#172b35" stroke="#60a5fa"/>
+    <text x="502" y="408" fill="#dbeafe" font-size="20" font-weight="700">Local processing &amp; state</text>
+    <g fill="#b1c6d8" font-size="14"><text x="504" y="448">Product catalog · configurable aliases</text><text x="504" y="478">JSONL material checkpoints</text><text x="504" y="508">SQLite task state · retry / resume</text></g>
+    <rect x="502" y="530" width="150" height="24" rx="12" fill="#263e59"/><text x="577" y="546" fill="#bfdbfe" text-anchor="middle" font-size="11">LOCAL FIRST</text>
+    <rect x="906" y="366" width="462" height="206" rx="18" fill="#172b35" stroke="#86efac"/>
+    <text x="934" y="408" fill="#dcfce7" font-size="20" font-weight="700">Analysis &amp; deliverables</text>
+    <g fill="#c0d5c8" font-size="14"><text x="936" y="448">Enhanced workbook · cross-account summary</text><text x="936" y="478">Script performance · product grouping</text><text x="936" y="508">HTML performance report · review evidence</text></g>
+    <rect x="934" y="530" width="150" height="24" rx="12" fill="#284a37"/><text x="1009" y="546" fill="#bbf7d0" text-anchor="middle" font-size="11">EXCEL + HTML</text>
+  </g>
+  <path d="M452 468H474M884 468H906" stroke="#7dd3c7" stroke-width="3"/>
+  <g transform="translate(72 610)">
+    <rect width="1296" height="54" rx="13" fill="#152b31" stroke="#41656a"/>
+    <text x="22" y="33" fill="#94a3b8" font-size="13" font-weight="700">OPTIONAL LOCAL FALLBACK</text>
+    <text x="246" y="33" fill="#d1fae5" font-size="14">Video OCR when platform script data is unavailable</text>
+    <path d="M820 27H872" stroke="#64748b" stroke-width="2" stroke-dasharray="5 6"/>
+    <text x="896" y="33" fill="#94a3b8" font-size="13">OCR evidence remains local for review</text>
+  </g>
+  <text x="72" y="694" fill="#6f8a91" font-size="12" letter-spacing="2">ACCOUNT AUTHORIZATION REMAINS USER-CONTROLLED · PRIVATE DATA AND RUNTIME OUTPUTS STAY OUT OF GIT</text>
+</g>
+</svg>
