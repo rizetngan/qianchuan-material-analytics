@@ -15,9 +15,9 @@ QianChuan Material Analytics 是一套本地运行的 TypeScript 工作流，面
 
 虚构素材数据，浏览器内真实筛选、加权 ROI 与 CSV 导出；不登录平台或实时采集。
 
-[查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/qianchuan-material-analytics/actions/workflows/demo-pages.yml)
+[**在线体验**](https://rizetngan.github.io/qianchuan-material-analytics/) · [查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/qianchuan-material-analytics/actions/workflows/demo-pages.yml)
 
-本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线部署需在仓库 Settings → Pages 中选择 GitHub Actions，部署成功后访问对应 Pages 地址。
+本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线版本由 GitHub Actions 自动部署至 GitHub Pages。
 
 
 ## 核心能力
