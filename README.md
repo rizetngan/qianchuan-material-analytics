@@ -4,7 +4,7 @@
 
 A local-first TypeScript workflow for authorized 巨量千川 accounts. It combines browser-based material export, script extraction, configurable product recognition, resumable processing and Excel / HTML reporting.
 
-[简体中文](README.zh-CN.md) · [Installation](docs/installation.md) · [Architecture](docs/architecture.md) · [Playwright workflow](docs/playwright-workflow.md)
+[简体中文](README.zh-CN.md) · [v1.0.0 release](https://github.com/rizetngan/qianchuan-material-analytics/releases/tag/v1.0.0) · [Installation](docs/installation.md) · [Architecture](docs/architecture.md) · [Playwright workflow](docs/playwright-workflow.md)
 
 ![QianChuan Material Analytics architecture](docs/analytics-architecture.svg)
 
