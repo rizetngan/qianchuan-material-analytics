@@ -10,6 +10,16 @@ A local-first TypeScript workflow for authorized 巨量千川 accounts. It combi
 
 > Independent community project. Not affiliated with, endorsed by, or operated by 巨量千川, 巨量引擎 or ByteDance.
 
+
+## Interactive demo
+
+Synthetic material data with real browser-side filtering, weighted ROI and CSV export; no platform login or live collection.
+
+[Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/qianchuan-material-analytics/actions/workflows/demo-pages.yml)
+
+To try locally, download the repository and open `demo/index.html` in a modern browser. For online publishing, select GitHub Actions under Settings → Pages; the deployment job provides the live URL after success.
+
+
 ## What it does
 
 - **Collect material records** — use a persistent Playwright session to access authorized material-analysis pages and export source records.
