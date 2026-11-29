@@ -15,9 +15,9 @@ A local-first TypeScript workflow for authorized 巨量千川 accounts. It combi
 
 Synthetic material data with real browser-side filtering, weighted ROI and CSV export; no platform login or live collection.
 
-[Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/qianchuan-material-analytics/actions/workflows/demo-pages.yml)
+[**Live Demo**](https://rizetngan.github.io/qianchuan-material-analytics/) · [Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/qianchuan-material-analytics/actions/workflows/demo-pages.yml)
 
-To try locally, download the repository and open `demo/index.html` in a modern browser. For online publishing, select GitHub Actions under Settings → Pages; the deployment job provides the live URL after success.
+To try locally, download the repository and open `demo/index.html` in a modern browser. The demo is published through GitHub Pages using GitHub Actions.
 
 
 ## What it does
