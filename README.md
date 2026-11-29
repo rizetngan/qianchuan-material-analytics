@@ -1,62 +1,48 @@
 # QianChuan Material Analytics
 
-**Automated e-commerce creative data collection, video script extraction, and performance analytics.**
+**Collect e-commerce creative data, extract video scripts, and turn material records into performance reports.**
 
-QianChuan Material Analytics is a self-hosted TypeScript workflow for collecting creative performance data from 巨量千川, extracting video scripts, matching materials to a configurable product catalog, and generating Excel and HTML reports.
+A local-first TypeScript workflow for authorized 巨量千川 accounts. It combines browser-based material export, script extraction, configurable product recognition, resumable processing and Excel / HTML reporting.
 
-> This is an independent community project. It is not affiliated with, endorsed by, or operated by 巨量千川, 巨量引擎, or ByteDance.
+[简体中文](README.zh-CN.md) · [Installation](docs/installation.md) · [Architecture](docs/architecture.md) · [Playwright workflow](docs/playwright-workflow.md)
 
-[中文说明](#项目简介) · [Quick Start](#quick-start) · [Architecture](#architecture) · [Configuration](#configuration)
+![QianChuan Material Analytics architecture](docs/analytics-architecture.svg)
 
-## 项目简介
+> Independent community project. Not affiliated with, endorsed by, or operated by 巨量千川, 巨量引擎 or ByteDance.
 
-这不是一个单纯的 Excel 汇总脚本，而是一套可以本地运行、支持多账户和断点恢复的电商素材数据工作流。
+## What it does
 
-### 能力
+- **Collect material records** — use a persistent Playwright session to access authorized material-analysis pages and export source records.
+- **Extract scripts and formulas** — open material details by ID and read available video scripts and content formulas from the page DOM.
+- **Recognize products** — match script and material metadata against a configurable local product catalog, with explicit review states for uncertain matches.
+- **Resume safely** — keep material-level JSONL checkpoints and SQLite task state for cache reuse, retry and interrupted runs.
+- **Generate reports** — produce enriched workbooks, cross-account summaries, script-performance tables and an HTML performance report.
+- **Optional local OCR** — use local video OCR only when platform-provided script data is unavailable and the video can be played.
 
-- **自动采集**：通过 Playwright 操作巨量千川素材分析页面，导出原始素材数据。
-- **脚本提取**：按素材 ID 进入内容详情，优先从 DOM 读取视频脚本与内容公式。
-- **本地 OCR**：平台未生成脚本且视频可播放时，可选用本地 OCR 提取视频画面字幕。
-- **商品识别**：通过独立 JSON 商品词库匹配商品名称与系列，支持脚本优先、素材名辅助和待复核状态。
-- **断点续跑**：JSONL 保存素材级处理结果，SQLite 保存任务状态，支持缓存复用、失败重试和中断恢复。
-- **报表生成**：输出原始表、增强表、跨账户汇总、脚本表现 Excel 和可视化 HTML 报告。
+## Processing workflow
 
-### 技术栈
-
-TypeScript · Node.js · Playwright · SQLite · ExcelJS · PaddleOCR
-
-## Architecture
-
-~~~mermaid
-flowchart TD
-  A[Account URL Registry] --> B[Persistent Playwright Session]
-  B --> C[Raw Material Export]
-  C --> D[Material ID Queue]
-  D --> E[Script and Formula Extraction]
-  E --> F[JSONL Checkpoints]
-  F --> G[Enhanced Workbook]
-  G --> H[Configurable Product Catalog]
-  H --> I[Cross-account Summary]
-  I --> J[Excel Reports]
-  I --> K[HTML Performance Report]
-  L[SQLite Task State] <--> F
-~~~
+1. Open the authorized account in the persistent browser profile.
+2. Export the material list and create a queue keyed by material ID.
+3. Visit material details and extract the available script, formula and evidence.
+4. Match products using the local catalog and flag uncertain records for review.
+5. Persist checkpoints and task state locally.
+6. Generate Excel and HTML reports for analysis.
 
 The browser workflow and action-to-source mapping are documented in [docs/playwright-workflow.md](docs/playwright-workflow.md).
 
-## Quick Start
+## Quick start
 
 ### Requirements
 
-- Windows 10/11 recommended for the built-in Windows Credential Manager integration.
+- Windows 10/11 recommended.
 - Node.js 20 or newer.
 - Git.
 - Chromium installed through Playwright.
-- Python 3.9+ only if local video OCR is enabled.
+- Python 3.9+ only when the optional local OCR fallback is enabled.
 
 ### Install
 
-~~~powershell
+```powershell
 git clone https://github.com/rizetngan/qianchuan-material-analytics.git
 cd qianchuan-material-analytics
 
@@ -70,102 +56,121 @@ Copy-Item config/products.example.json config/products.json
 
 npm run check
 npm run dev -- preflight
-~~~
+```
 
-### Configure
+For the full installation notes, see [docs/installation.md](docs/installation.md).
 
-Edit .env and set the entry URL:
+## Configure
 
-~~~dotenv
+Set the entry point and local data directory in `.env`:
+
+```dotenv
 QIANCHUAN_BASE_URL=https://your-authorized-engine-entry
 QIANCHUAN_HEADLESS=false
 QIANCHUAN_DATA_DIR=./data
-~~~
+```
 
-Edit config/account-urls.json with the accounts you are authorized to access. Each entry contains:
+Edit `config/account-urls.json` with accounts you are authorized to access. Each entry includes:
 
-- alias: a local display name.
-- accountId: the target account ID.
-- url: the direct material-analysis URL. Its aavid query value must match accountId.
-- collectFilters: 推商品, 推直播, or both.
+- `alias` — a local display name.
+- `accountId` — the target account ID.
+- `url` — the direct material-analysis URL; its `aavid` query value must match `accountId`.
+- `collectFilters` — `推商品`, `推直播`, or both.
 
-Edit config/products.json to define your own product names, series, and aliases. The example catalog contains only generic demo products.
+Edit `config/products.json` to define product names, series and aliases. Keep real account details and private catalogs local.
 
-### Login and credentials
+## Login and credentials
 
-The default workflow reuses the persistent Playwright browser profile. Complete the platform login, CAPTCHA, or QR verification in the visible browser when prompted.
+The default workflow reuses a persistent Playwright browser profile. Complete platform login, CAPTCHA or QR verification in the visible browser when prompted.
 
 For optional Windows Credential Manager login:
 
 1. Open **Credential Manager → Windows Credentials → Add a generic credential**.
-2. Set the target name to the exact key in config/accounts.json, such as qianchuan/example/username.
-3. Store the username and password as separate generic credentials.
-4. Keep acceptTerms: false unless you have explicitly reviewed and approved the agreement flow.
+2. Use the exact target key configured in `config/accounts.json`, such as `qianchuan/example/username`.
+3. Store username and password as separate generic credentials.
+4. Keep `acceptTerms: false` unless you have explicitly reviewed and approved the agreement flow.
 
-Passwords are read at runtime and are not stored in the project configuration.
+Passwords are read at runtime and are not stored in project configuration.
 
-### Run
+## Run
 
-Check configuration:
+Check the environment and configuration:
 
-~~~powershell
+```powershell
 npm run dev -- preflight
-~~~
+```
 
-Inspect the page and confirm the browser selectors:
+Inspect the page and confirm browser selectors:
 
-~~~powershell
+```powershell
 npm run discover -- --url $env:QIANCHUAN_BASE_URL --account discovery
-~~~
+```
 
-Run the full workflow for a confirmed date range:
+Run analysis for a confirmed date range:
 
-~~~powershell
-npm run run-analysis -- --start 2026-11-01 --end 2026-11-07
-~~~
+```powershell
+npm run run-analysis -- --start YYYY-MM-DD --end YYYY-MM-DD
+```
+
+## Agent-assisted setup
+
+Clone the repository, open the folder in an agent with local terminal and file access, and give it this task:
+
+```text
+Set up QianChuan Material Analytics in this local repository.
+
+1. Read README.md, docs/installation.md, docs/architecture.md and docs/playwright-workflow.md before changing files.
+2. Check Node.js 20+, Git and the current repository state. Preserve existing configuration and data.
+3. Install dependencies with npm ci and install Playwright Chromium. Run npm run check and npm run dev -- preflight.
+4. Create .env and local config files only when they do not already exist. Copy the example files; never overwrite existing account, URL or product configuration.
+5. Ask me to provide the authorized account entry URL and account identifiers. Do not guess account IDs, bypass login, CAPTCHA or QR verification, or automate acceptance of platform terms.
+6. Use the persistent browser profile and let me complete login in the visible browser. Do not store passwords in .env or JSON configuration.
+7. Run discovery only after I confirm the target account and page. Do not start a full collection or OCR job without my explicit instruction.
+8. Keep .env, real account configuration, data/, screenshots and OCR evidence out of Git. Report setup checks and any missing inputs.
+```
 
 ## Output
 
-All runtime data stays local under data/:
+Runtime data stays local under `data/`:
 
 | Path | Contents |
 |---|---|
-| data/raw/ | Original platform exports |
-| data/enhanced/ | Enriched workbooks with script and recognition fields |
-| data/state/ | SQLite task state and JSONL checkpoints |
-| data/evidence/ | Screenshots and OCR evidence for review |
-| data/outputs/summary/ | Cross-account Excel and HTML reports |
+| `data/raw/` | Original platform exports |
+| `data/enhanced/` | Enriched workbooks with script and recognition fields |
+| `data/state/` | SQLite task state and JSONL checkpoints |
+| `data/evidence/` | Screenshots and OCR evidence for review |
+| `data/outputs/summary/` | Cross-account Excel and HTML reports |
 
 These paths are excluded from Git by default.
 
 ## Optional local video OCR
 
-OCR is optional. The normal workflow reads the platform DOM first.
+OCR is an optional fallback. The normal workflow reads platform DOM data first.
 
 On Windows, install the CPU OCR runtime:
 
-~~~powershell
+```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\setup-ocr.ps1
-~~~
+```
 
-The first OCR run may download model weights. You can override the Python executable with QIANCHUAN_OCR_PYTHON.
+The first OCR run may download model weights. GPU installation should follow the official PaddleOCR and PaddlePaddle compatibility guidance for the local machine.
 
 ## Development
 
-~~~powershell
+```powershell
 npm run build
 npm test
 npm run check
 npm run workflow:generate
-~~~
+```
 
 ## Scope and limitations
 
 - The current browser adapter targets 巨量千川's material-analysis workflow; it is not a universal multi-platform scraper.
-- Platform UI changes can require selector updates. Re-run discovery and tests after significant UI changes.
-- CAPTCHA, QR verification, and account security checks remain user-controlled.
+- Platform UI changes may require selector updates. Re-run discovery and tests after significant changes.
+- CAPTCHA, QR verification and account security checks remain user-controlled.
 - OCR is an optional local fallback, not a replacement for platform-provided script data.
-- Product recognition is intentionally configurable; no private merchant catalog is bundled.
+- Product recognition is configurable; no private merchant catalog is bundled.
 
 ## License
 
