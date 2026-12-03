@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2eee8">
+<meta name="color-scheme" content="light">
+<meta name="description" content="同一个商品，哪个卖点更容易带来成交？沿素材和口播证据核对。">
+<title>千川素材分析 · 卖点复盘台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="review.css">
+<script src="fixtures.js" defer></script>
+<script src="review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳到卖点复盘台</a>
+<div class="app">
+  <aside class="rail">
+    <div class="rail-brand">
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><path fill="#ded8c7" d="M8 10h16l-1.4 17a2 2 0 0 1-2 2h-9.2a2 2 0 0 1-2-2L8 10Zm-1.1-4c0-3.5 18.2-3.5 18.2 0v2H6.9V6Z"/><path fill="none" stroke="#ded8c7" stroke-opacity=".45" d="M7 11c-6 0-6 9 1 11M25 11c6 0 6 9-1 11"/></svg>
+      <strong>千川素材分析<br>· 卖点复盘台</strong>
+    </div>
+    <nav aria-label="工作区" class="rail-nav">
+      <button type="button" data-nav="compare"><svg><use href="#i-bars"/></svg>卖点对比</button>
+      <button type="button" data-nav="list"><svg><use href="#i-list"/></svg>素材列表</button>
+      <button type="button" data-nav="review"><svg><use href="#i-review"/></svg>待复核 <span id="reviewCount"></span><i class="dot"></i></button>
+      <button type="button" data-nav="rules"><svg><use href="#i-rules"/></svg>分组规则</button>
+      <button type="button" data-nav="findings"><svg><use href="#i-notes"/></svg>分析结论</button>
+    </nav>
+  </aside>
+
+  <div class="workarea">
+    <header class="mobile-head">
+      <button type="button" id="mobileBack" aria-label="返回对比" class="icon-btn"><svg><use href="#i-back"/></svg></button>
+      <strong>卖点复盘</strong>
+      <button type="button" id="mobileMenu" aria-label="筛选与更多" aria-expanded="false" aria-controls="scope" class="icon-btn"><svg><use href="#i-more"/></svg></button>
+    </header>
+    <div class="scope" id="scope">
+      <label>商品 <span class="select-wrap product-select"><img id="scopeThumb" alt="" src="media/cup-hero.webp"><select id="product" aria-label="商品"><option value="cup">通勤随行杯</option><option value="bag">城市通勤背包</option></select><svg><use href="#i-down"/></svg></span></label>
+      <label>账户 <span class="select-wrap"><select id="account" aria-label="账户"><option value="all">演示账户</option><option value="a">演示账户 A</option><option value="b">演示账户 B</option></select><svg><use href="#i-down"/></svg></span></label>
+      <label>日期 <span class="select-wrap"><select id="dateRange" aria-label="日期"><option value="30">近 30 天</option><option value="14">近 14 天</option><option value="7">近 7 天</option><option value="90">近 90 天</option></select><svg><use href="#i-down"/></svg></span></label>
+      <div class="dataset"><span id="datasetLabel"></span><button type="button" id="about" class="icon-btn" aria-label="样例数据说明"><svg><use href="#i-info"/></svg></button></div>
+      <button type="button" data-nav="review" class="mobile-review">待复核 <span id="mobileReviewCount"></span></button>
+      <button type="button" data-nav="rules" class="mobile-review">分组规则</button>
+      <button type="button" data-nav="findings" class="mobile-review">分析结论</button>
+    </div>
+    <nav class="mobile-tabs" aria-label="移动页面">
+      <button type="button" data-nav="compare">对比</button><button type="button" data-nav="list">素材</button><button type="button" data-nav="evidence">原话</button>
+    </nav>
+    <main class="workspace" id="workspace" tabindex="-1">
+      <section class="left-view" id="leftView" aria-label="卖点复盘工作区"></section>
+      <aside class="proof" id="proof" aria-label="卖点证据"></aside>
+      <section class="mobile-peek" id="mobilePeek" aria-label="当前素材"></section>
+    </main>
+  </div>
+</div>
+<dialog id="notesDialog">
+  <div class="dialog-head"><h2 id="notesTitle">样例与计算口径</h2><button type="button" data-close class="icon-btn" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+  <div id="notesBody" class="dialog-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-bars" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 13h4v8H3zm7-5h4v13h-4zm7-5h4v18h-4z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h6"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="m12 3 8 4v6c0 4-5 7-8 8-3-1-8-4-8-8V7l8-4Z"/><path fill="currentColor" d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-6 0v6"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="m14 4 4 4-3 3-4-4zm1 7-3 3m-6 0 4 4m-5-7 2-2 4 3 3 7H4z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="3" d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m8 4 12 8-12 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m-4-7H5v12h12v-1"/></symbol>
+</svg>
+</body>
+</html>
