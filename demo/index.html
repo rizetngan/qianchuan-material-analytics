@@ -4,483 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef2f3">
   <link rel="icon" href="data:,">
-  <title>QianChuan Material Analytics · Material Observation Desk</title>
-  <style>
-    :root {
-      --paper: #f3ede2;
-      --paper-soft: #faf6ee;
-      --ink: #221d18;
-      --ink-2: #5b5146;
-      --ink-3: #8c7f6f;
-      --walnut: #3b261a;
-      --walnut-deep: #24160e;
-      --brass: #b89154;
-      --brass-dark: #846433;
-      --terracotta: #a44d34;
-      --olive: #586647;
-      --line: rgba(59, 38, 26, 0.14);
-      --line-strong: rgba(59, 38, 26, 0.28);
-      --serif: Georgia, "Songti SC", "STSong", serif;
-      --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    button, input, select { font-family: inherit; color: inherit; }
-    .tnum { font-variant-numeric: tabular-nums; }
-    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-
-    .obs-app {
-      display: grid;
-      grid-template-rows: auto auto minmax(0, 1fr);
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
-    }
-
-    .masthead {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 10px 20px; background: var(--paper-soft); border-bottom: 1px solid var(--line-strong);
-    }
-    .mast-left { display: flex; align-items: baseline; gap: 12px; }
-    .mast-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--brass-dark); }
-    .mast-title { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 400; color: var(--walnut-deep); }
-    .mast-right { display: flex; align-items: center; gap: 10px; }
-    .lang-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
-    .lang-seg a { padding: 4px 9px; font-family: var(--mono); font-size: 11px; text-decoration: none; color: var(--ink-2); }
-    .lang-seg a[aria-current="true"] { background: var(--walnut); color: var(--paper-soft); }
-    .repo-link { font-family: var(--mono); font-size: 11px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-
-    /* Compact Hairline Telemetry + Filter Strip */
-    .ribbon {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 9px 20px;
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
-    }
-
-    .kpi-ribbon {
-      display: flex;
-      align-items: baseline;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .kpi-cell { display: flex; align-items: baseline; gap: 7px; }
-    .kpi-lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--ink-3); }
-    .kpi-num { font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--walnut-deep); }
-    .kpi-num.is-accent { color: var(--olive); }
-
-    .filter-strip {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .ctrl {
-      height: 28px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 2px;
-      background: var(--paper-soft); font-size: 11px;
-    }
-    .btn {
-      height: 28px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 2px;
-      background: var(--paper-soft); font-size: 11px; cursor: pointer; white-space: nowrap;
-    }
-    .btn:hover:not(:disabled) { border-color: var(--walnut); background: #fff; }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn.is-solid { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
-
-    /* Main Split: Left 60% Four-Quadrant Scatter Observatory | Right 40% Inspector + Ledger */
-    .split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(360px, 1fr);
-      min-height: 0;
-      overflow: hidden;
-    }
-    .pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-    .pane + .pane { border-left: 1px solid var(--line); }
-
-    .pane-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 18px 8px; border-bottom: 1px solid var(--line);
-      background: rgba(250, 246, 238, 0.55);
-    }
-    .pane-title { font-size: 12px; font-weight: 600; color: var(--walnut-deep); }
-    .pane-code { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-3); }
-
-    /* Quadrant Filter Pills */
-    .quad-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 18px; border-bottom: 1px solid var(--line); background: var(--paper);
-      flex-wrap: wrap;
-    }
-    .quad-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
-    .q-btn { height: 26px; padding: 0 10px; border: 0; background: transparent; font-size: 11px; color: var(--ink-2); cursor: pointer; }
-    .q-btn + .q-btn { border-left: 1px solid var(--line-strong); }
-    .q-btn.is-active { background: var(--walnut); color: var(--paper-soft); }
-
-    .legend { display: flex; gap: 10px; font-size: 11px; color: var(--ink-2); }
-    .leg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
-
-    /* Scatter SVG Stage */
-    .scatter-stage {
-      flex: 1;
-      padding: 14px 18px 10px;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-    .scatter-svg {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      min-height: 280px;
-      background: #faf6ee;
-      border: 1px solid var(--line-strong);
-    }
-
-    .type-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      padding: 10px 18px 14px;
-      border-top: 1px solid var(--line);
-      background: var(--paper-soft);
-    }
-    .type-cell { display: flex; flex-direction: column; gap: 4px; }
-    .type-top { display: flex; justify-content: space-between; font-size: 11px; }
-    .type-bar-track { height: 4px; background: var(--line); }
-    .type-bar-fill { height: 100%; transition: width 220ms var(--ease); }
-
-    /* Right: Pinned Material Evidence + Ledger Table */
-    .inspector-box {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line-strong);
-      background: #fcf9f2;
-    }
-    .insp-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-    .insp-title { font-family: var(--serif); font-size: 18px; color: var(--walnut-deep); margin: 0; }
-    .insp-meta { font-family: var(--mono); font-size: 10px; color: var(--brass-dark); }
-    .insp-script { font-size: 12px; color: var(--ink); line-height: 1.5; margin: 6px 0 8px; padding-left: 10px; border-left: 2px solid var(--brass); }
-    .insp-nums { display: flex; gap: 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
-
-    .ledger-scroll { flex: 1; overflow-y: auto; padding: 0 14px 12px; }
-    .ledger-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    .ledger-table th {
-      position: sticky; top: 0; background: var(--paper);
-      text-align: left; font-family: var(--mono); font-size: 10px; color: var(--ink-3);
-      padding: 8px 6px 6px; border-bottom: 1px solid var(--line-strong);
-    }
-    .ledger-table td { padding: 7px 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
-    .ledger-table tr:hover td { background: rgba(59, 38, 26, 0.04); }
-    .ledger-table tr.is-selected td { background: rgba(184, 145, 84, 0.16); font-weight: 600; }
-
-    .state-tag { font-family: var(--mono); font-size: 10px; padding: 1px 5px; border: 1px solid var(--line-strong); color: var(--ink-2); }
-    .state-tag.warn { border-color: var(--terracotta); color: var(--terracotta); }
-
-    @media (max-width: 980px) {
-      .obs-app { height: auto; min-height: 100vh; overflow: auto; }
-      .split { grid-template-columns: 1fr; overflow: visible; }
-      .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
-    }
-  </style>
+  <link rel="stylesheet" href="signal-map.css">
+  <title>QianChuan Material Analytics · Signal Map</title>
+  <script src="signal-map.js" defer></script>
 </head>
 <body>
-  <div class="obs-app">
-    <header class="masthead">
-      <div class="mast-left">
-        <span class="mast-kicker">ANALYTICS · MATERIAL OBSERVATION DESK</span>
-        <h1 class="mast-title">QianChuan Material Analytics</h1>
-      </div>
+  <a class="skip-link" href="#workspace">跳到素材分析</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="./" aria-label="QianChuan Material Analytics">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h20M16 6v20" stroke="currentColor" opacity=".45"/><circle cx="11" cy="20" r="2" fill="currentColor"/><circle cx="20.5" cy="10.5" r="2.5" fill="currentColor"/><circle cx="23" cy="19" r="1.5" fill="currentColor"/></svg>
+        <span><strong>SIGNAL MAP</strong><small>QIANCHUAN MATERIAL ANALYTICS</small></span>
+      </a>
       <div class="mast-right">
-        <div class="lang-seg"><a href="./" aria-current="true">中文</a><a href="en.html">EN</a></div>
-        <a href="https://github.com/rizetngan/qianchuan-material-analytics" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
+        <nav class="lang" aria-label="语言"><a href="./" aria-current="page" lang="zh-CN">中文</a><a href="en.html" lang="en">EN</a></nav>
+        <a href="https://github.com/rizetngan/qianchuan-material-analytics" target="_blank" rel="noopener" class="repo-link">GitHub <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="ribbon" aria-label="核心指标与筛选控制">
-      <div class="kpi-ribbon tnum" id="kpiRibbon"></div>
-      <div class="filter-strip">
-        <select id="account" class="ctrl" aria-label="账户筛选"><option value="">全部账户</option><option>示例 A</option><option>示例 B</option></select>
-        <select id="kind" class="ctrl" aria-label="类型筛选"><option value="">全部类型</option><option>痛点</option><option>测评</option><option>场景</option><option>卖点</option></select>
-        <input id="query" class="ctrl" placeholder="检索素材 / 商品" style="width:130px;">
-        <select id="sort" class="ctrl" aria-label="排序"><option value="cost">按消耗排序</option><option value="roi">按 ROI 排序</option></select>
-        <button type="button" id="clear" class="btn">重置</button>
-        <button type="button" id="export" class="btn is-solid">导出 CSV</button>
-      </div>
+  <main class="wrap workspace" id="workspace">
+    <section class="intro">
+      <div><div class="eyebrow"><span class="live-dot"></span>千川素材分析 / 36 条示例素材</div><h1>素材信号分析台</h1><p>从消耗与回报的分布，找到值得回看的一条素材。</p></div>
+      <button id="export" class="btn primary" type="button"><span aria-hidden="true">↓</span> 导出 CSV</button>
     </section>
-
-    <main class="split">
-      <!-- Left: 4-Quadrant Scatter Observatory + Type ROI Strip -->
-      <section class="pane" aria-label="消耗与 ROI 四象限观察图">
-        <div class="pane-head">
-          <span class="pane-title">消耗 × ROI 四象限分布（36 条样例实时计算）</span>
-          <span class="pane-code tnum" id="avgCrossLabel">AVG ROI —</span>
-        </div>
-        <div class="quad-bar">
-          <div class="quad-tabs" id="quadTabs">
-            <button type="button" class="q-btn is-active" data-quad="all">全部象限</button>
-            <button type="button" class="q-btn" data-quad="scale">放量主力</button>
-            <button type="button" class="q-btn" data-quad="potential">高效潜力</button>
-            <button type="button" class="q-btn" data-quad="risk">高耗警戒</button>
-          </div>
-          <div class="legend">
-            <span><i class="leg-dot" style="background:#a44d34"></i>痛点</span>
-            <span><i class="leg-dot" style="background:#3b261a"></i>测评</span>
-            <span><i class="leg-dot" style="background:#586647"></i>场景</span>
-            <span><i class="leg-dot" style="background:#b89154"></i>卖点</span>
-          </div>
-        </div>
+    <dl class="kpis" id="kpiRibbon" aria-label="当前筛选指标"></dl>
+    <section class="tools" aria-label="筛选">
+      <div class="tool-summary"><span class="eyebrow">分析范围</span><button type="button" id="filterToggle" class="btn filter-toggle" aria-expanded="false" aria-controls="filterStrip">筛选 <span id="filterCount"></span></button></div>
+      <div class="filter-strip" id="filterStrip">
+        <select id="account" class="ctrl" aria-label="账户" ></select>
+        <select id="kind" class="ctrl" aria-label="素材类型"></select>
+        <input id="query" class="ctrl" type="search" aria-label="搜索素材、商品或编号" placeholder="搜索素材、商品或编号">
+        <select id="sort" class="ctrl" aria-label="排序"></select>
+        <button id="clear" class="btn quiet" type="button">重置</button>
+      </div>
+      <button id="compareOpen" class="btn compare-toggle" type="button" aria-haspopup="dialog">素材对比 <span id="compareCount">0 / 2</span></button>
+    </section>
+    <div class="split">
+      <section class="map" aria-labelledby="mapTitle">
+        <header class="map-head">
+          <div><div class="eyebrow">01 / SIGNAL FIELD</div><h2 id="mapTitle">消耗 × ROI</h2></div>
+          <button type="button" class="btn quiet" id="clearSelection" hidden>清除选中</button>
+        </header>
+        <div class="quad-tabs" id="quadTabs" aria-label="象限筛选"></div>
         <div class="scatter-stage">
-          <svg id="scatterSvg" class="scatter-svg" viewBox="0 0 720 390" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="scatterSvg" class="scatter-svg" role="group" aria-labelledby="mapTitle"></svg>
+          <span id="chartEmpty" class="chart-empty" hidden>没有符合筛选条件的素材</span>
         </div>
-        <div class="type-strip" id="typeStrip"></div>
+        <div class="chart-foot"><span>每个点代表一条素材。点选可查看对应口播。</span><span id="avgCrossLabel"></span></div>
+        <div class="breakdown">
+          <div class="breakdown-head"><span class="eyebrow">按类型拆解</span><span>点选类型，联动图表与素材明细</span></div>
+          <div class="type-strip" id="typeStrip"></div>
+        </div>
       </section>
-
-      <!-- Right: Pinned Material Evidence + Ledger Table -->
-      <aside class="pane" aria-label="素材口播证据与明细表">
-        <div class="pane-head">
-          <span class="pane-title">素材明细与口播核验</span>
-          <span class="pane-code tnum" id="rowCount">36 RECORDS</span>
+      <aside class="evidence" aria-labelledby="evidenceTitle">
+        <div id="desktopDetail">
+          <section class="details" id="inspectorBox" aria-labelledby="evidenceTitle"></section>
         </div>
-        <div class="inspector-box" id="inspectorBox"></div>
-        <div class="ledger-scroll">
-          <table class="ledger-table">
-            <thead><tr><th>ID</th><th>素材</th><th>类型</th><th>消耗 ¥</th><th>ROI</th><th>状态</th></tr></thead>
-            <tbody id="rowsBody"></tbody>
-          </table>
-        </div>
+        <section class="ledger" aria-labelledby="ledgerTitle">
+          <header class="ledger-head"><h2 id="ledgerTitle">素材明细</h2><span id="rowCount" class="eyebrow"></span></header>
+          <div class="ledger-scroll" id="ledgerScroll">
+            <table class="ledger-table">
+              <thead><tr><th scope="col">素材</th><th scope="col">消耗</th><th scope="col">ROI</th><th scope="col">状态</th></tr></thead>
+              <tbody id="rowsBody"></tbody>
+            </table>
+            <ul class="ledger-list" id="ledgerList"></ul>
+          </div>
+        </section>
       </aside>
-    </main>
-  </div>
+    </div>
+    <footer class="site-foot"><span>示例数据。象限仅用于筛查：结合素材内容与业务背景复核，不能单凭 ROI 决定投放。</span><span>SIGNAL MAP / QIANCHUAN</span></footer>
+  </main>
 
-  <script>
-    const TYPES = ['痛点', '测评', '场景', '卖点'];
-    const TYPE_COLORS = { '痛点': '#a44d34', '测评': '#3b261a', '场景': '#586647', '卖点': '#b89154' };
-    const PRODUCTS = ['通勤杯', '便携雨伞', '桌面收纳盒'];
-    const SCRIPTS = [
-      '从早高峰忘带杯或桌面散落的真实痛点切入，前 3 秒交代使用摩擦。',
-      '近景展示杯身结构、开合阻尼或防滑细节，用直观画面替代口头承诺。',
-      '还原通勤地铁、工位与书桌的日常场景，建立具体使用画面感。',
-      '逐条列出可核验的容量、材质与分区规格，最后平稳收尾。',
-    ];
-
-    const DATA = Array.from({ length: 36 }, (_, i) => {
-      const cost = 400 + (i * 137) % 3300;
-      const roi = 1.05 + ((i * 53) % 260) / 100;
-      return {
-        id: 'M' + String(i + 1).padStart(3, '0'),
-        name: `${TYPES[i % 4]} · ${PRODUCTS[i % 3]} #${i + 1}`,
-        account: Math.floor(i / 4) % 2 ? '示例 B' : '示例 A',
-        type: TYPES[i % 4],
-        product: PRODUCTS[i % 3],
-        cost,
-        gmv: Math.round(cost * roi),
-        script: SCRIPTS[i % 4],
-        state: i % 7 === 0 ? '待复核' : '已匹配',
-      };
-    });
-
-    const state = {
-      account: '',
-      kind: '',
-      query: '',
-      sort: 'cost',
-      quad: 'all',
-      selectedId: 'M001',
-    };
-
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const money = n => n.toLocaleString('zh-CN');
-    const sum = (arr, k) => arr.reduce((a, r) => a + r[k], 0);
-
-    function getBaseFiltered() {
-      const q = state.query.trim().toLowerCase();
-      return DATA.filter(r =>
-        (!state.account || r.account === state.account) &&
-        (!state.kind || r.type === state.kind) &&
-        (!q || (r.name + ' ' + r.product + ' ' + r.id).toLowerCase().includes(q))
-      );
-    }
-
-    function render() {
-      const base = getBaseFiltered();
-      const baseCost = sum(base, 'cost');
-      const baseGmv = sum(base, 'gmv');
-      const weightedRoi = baseCost ? baseGmv / baseCost : 2.0;
-      const midCost = 1850;
-
-      const shown = base.filter(r => {
-        const roi = r.gmv / r.cost;
-        if (state.quad === 'scale') return r.cost >= midCost && roi >= weightedRoi;
-        if (state.quad === 'potential') return r.cost < midCost && roi >= weightedRoi;
-        if (state.quad === 'risk') return r.cost >= midCost && roi < weightedRoi;
-        return true;
-      }).sort((a, b) => state.sort === 'roi' ? (b.gmv / b.cost) - (a.gmv / a.cost) : b.cost - a.cost);
-
-      if (shown.length && !shown.some(r => r.id === state.selectedId)) {
-        state.selectedId = shown[0].id;
-      }
-
-      const c = sum(shown, 'cost');
-      const g = sum(shown, 'gmv');
-      const wRoi = c ? (g / c).toFixed(2) : '—';
-
-      document.getElementById('kpiRibbon').innerHTML = `
-        <div class="kpi-cell"><span class="kpi-lbl">总消耗</span><span class="kpi-num">¥${money(c)}</span></div>
-        <div class="kpi-cell"><span class="kpi-lbl">成交 GMV</span><span class="kpi-num">¥${money(g)}</span></div>
-        <div class="kpi-cell"><span class="kpi-lbl">加权 ROI</span><span class="kpi-num is-accent">${wRoi}</span></div>
-        <div class="kpi-cell"><span class="kpi-lbl">当前样本</span><span class="kpi-num">${shown.length} / ${DATA.length}</span></div>
-      `;
-      document.getElementById('avgCrossLabel').textContent = `WEIGHTED ROI ${weightedRoi.toFixed(2)} · COST LINE ¥${money(midCost)}`;
-      document.getElementById('rowCount').textContent = `${shown.length} RECORDS`;
-      document.getElementById('export').disabled = !shown.length;
-
-      // Render 4-Quadrant Scatter SVG
-      const sx = v => 56 + (v / 3900) * 630;
-      const sy = v => 348 - (v / 4.0) * 308;
-      const cx = sx(midCost);
-      const cy = sy(weightedRoi);
-
-      let svg = '';
-      // Subtle quadrant shading
-      svg += `<rect x="${cx}" y="40" width="${686 - cx}" height="${cy - 40}" fill="rgba(88,102,71,0.06)"/>`;
-      svg += `<rect x="${cx}" y="${cy}" width="${686 - cx}" height="${348 - cy}" fill="rgba(164,77,52,0.06)"/>`;
-      // Grid hairlines
-      for (const v of [0, 1, 2, 3, 4]) {
-        svg += `<line x1="56" y1="${sy(v)}" x2="686" y2="${sy(v)}" stroke="rgba(59,38,26,0.1)"/>`;
-        svg += `<text x="44" y="${sy(v) + 4}" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="end" fill="#8c7f6f">${v.toFixed(1)}</text>`;
-      }
-      for (const v of [0, 1000, 2000, 3000]) {
-        svg += `<line x1="${sx(v)}" y1="40" x2="${sx(v)}" y2="348" stroke="rgba(59,38,26,0.07)"/>`;
-        svg += `<text x="${sx(v)}" y="368" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="middle" fill="#8c7f6f">¥${v}</text>`;
-      }
-      // Dashed weighted ROI & cost crosshairs
-      svg += `<line x1="56" y1="${cy}" x2="686" y2="${cy}" stroke="#b89154" stroke-width="1.3" stroke-dasharray="5 4"/>`;
-      svg += `<line x1="${cx}" y1="40" x2="${cx}" y2="348" stroke="#b89154" stroke-width="1.3" stroke-dasharray="5 4"/>`;
-      // Quadrant editorial labels
-      svg += `<text x="676" y="58" font-size="11" text-anchor="end" fill="#586647" font-weight="600">放量主力区（高耗高 ROI）</text>`;
-      svg += `<text x="66" y="58" font-size="11" fill="#846433">高效潜力区（低耗高 ROI）</text>`;
-      svg += `<text x="676" y="338" font-size="11" text-anchor="end" fill="#a44d34">高耗警戒区（需复核口播）</text>`;
-      svg += `<text x="66" y="338" font-size="11" fill="#8c7f6f">冷启动观察区</text>`;
-
-      for (const r of shown) {
-        const px = sx(r.cost);
-        const py = sy(r.gmv / r.cost);
-        const sel = r.id === state.selectedId;
-        const col = TYPE_COLORS[r.type];
-        if (sel) {
-          svg += `<circle cx="${px}" cy="${py}" r="12" fill="none" stroke="#b89154" stroke-width="1.8"/>`;
-        }
-        svg += `<circle cx="${px}" cy="${py}" r="${sel ? 7 : 5.5}" fill="${col}" fill-opacity="${sel ? 1 : 0.82}" stroke="#faf6ee" stroke-width="1.3" data-id="${r.id}" style="cursor:pointer"><title>${esc(r.id)} ${esc(r.name)} | ¥${r.cost} | ROI ${(r.gmv / r.cost).toFixed(2)}</title></circle>`;
-      }
-      const scEl = document.getElementById('scatterSvg');
-      scEl.innerHTML = svg;
-      scEl.querySelectorAll('[data-id]').forEach(el => {
-        el.addEventListener('click', () => {
-          state.selectedId = el.dataset.id;
-          render();
-        });
-      });
-
-      // Type ROI breakdown strip
-      document.getElementById('typeStrip').innerHTML = TYPES.map(t => {
-        const rs = shown.filter(r => r.type === t);
-        const rc = sum(rs, 'cost');
-        const roi = rc ? sum(rs, 'gmv') / rc : 0;
-        return `
-          <div class="type-cell">
-            <div class="type-top"><span>${t} (${rs.length})</span><strong class="tnum">${roi.toFixed(2)}</strong></div>
-            <div class="type-bar-track"><div class="type-bar-fill" style="width:${Math.min(100, (roi / 3.8) * 100)}%;background:${TYPE_COLORS[t]}"></div></div>
-          </div>
-        `;
-      }).join('');
-
-      // Inspector card
-      const selItem = shown.find(r => r.id === state.selectedId);
-      const insp = document.getElementById('inspectorBox');
-      if (selItem) {
-        insp.innerHTML = `
-          <div class="insp-head">
-            <h3 class="insp-title">${esc(selItem.name)}</h3>
-            <span class="insp-meta tnum">${selItem.id} · ${esc(selItem.account)}</span>
-          </div>
-          <p class="insp-script">${esc(selItem.script)}</p>
-          <div class="insp-nums tnum">
-            <span>消耗 ¥${money(selItem.cost)}</span>
-            <span>GMV ¥${money(selItem.gmv)}</span>
-            <span style="color:var(--walnut-deep);font-weight:600;">ROI ${(selItem.gmv / selItem.cost).toFixed(2)}</span>
-            <span class="state-tag${selItem.state === '待复核' ? ' warn' : ''}">${esc(selItem.state)}</span>
-          </div>
-        `;
-      } else {
-        insp.innerHTML = `<p style="margin:0;font-size:12px;color:var(--ink-2);">当前筛选无匹配素材。</p>`;
-      }
-
-      // Ledger table
-      const tb = document.getElementById('rowsBody');
-      tb.innerHTML = shown.map(r => `
-        <tr class="${r.id === state.selectedId ? 'is-selected' : ''}" data-row="${r.id}">
-          <td class="tnum">${r.id}</td>
-          <td>${esc(r.name)}</td>
-          <td>${esc(r.type)}</td>
-          <td class="tnum">${money(r.cost)}</td>
-          <td class="tnum">${(r.gmv / r.cost).toFixed(2)}</td>
-          <td><span class="state-tag${r.state === '待复核' ? ' warn' : ''}">${esc(r.state)}</span></td>
-        </tr>
-      `).join('') || `<tr><td colspan="6" style="color:var(--ink-3)">无匹配素材</td></tr>`;
-      tb.querySelectorAll('tr[data-row]').forEach(tr => {
-        tr.addEventListener('click', () => {
-          state.selectedId = tr.dataset.row;
-          render();
-        });
-      });
-
-      window.__lastShown = shown;
-    }
-
-    document.getElementById('account').addEventListener('change', e => { state.account = e.target.value; render(); });
-    document.getElementById('kind').addEventListener('change', e => { state.kind = e.target.value; render(); });
-    document.getElementById('query').addEventListener('input', e => { state.query = e.target.value; render(); });
-    document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
-    document.getElementById('quadTabs').addEventListener('click', e => {
-      const btn = e.target.closest('[data-quad]');
-      if (!btn) return;
-      state.quad = btn.dataset.quad;
-      document.querySelectorAll('#quadTabs .q-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-      render();
-    });
-    document.getElementById('clear').addEventListener('click', () => {
-      state.account = ''; state.kind = ''; state.query = ''; state.sort = 'cost'; state.quad = 'all';
-      document.getElementById('account').value = '';
-      document.getElementById('kind').value = '';
-      document.getElementById('query').value = '';
-      document.getElementById('sort').value = 'cost';
-      document.querySelectorAll('#quadTabs .q-btn').forEach(b => b.classList.toggle('is-active', b.dataset.quad === 'all'));
-      render();
-    });
-    document.getElementById('export').addEventListener('click', () => {
-      const rows = window.__lastShown || [];
-      const csv = '\uFEFF' + ['素材ID,素材名称,账户,类型,商品,消耗,GMV,ROI,状态', ...rows.map(r => [r.id, r.name, r.account, r.type, r.product, r.cost, r.gmv, (r.gmv / r.cost).toFixed(2), r.state].join(','))].join('\r\n');
-      const a = document.createElement('a');
-      a.download = 'material-analytics.csv';
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 500);
-    });
-
-    window.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && window.parent !== window) {
-        window.parent.postMessage({ type: 'rizet-demo-close' }, '*');
-      }
-    });
-
-    render();
-  </script>
+  <dialog id="detailDialog" class="sheet" aria-labelledby="evidenceTitle">
+    <header class="dialog-top"><span class="eyebrow">素材口播证据</span><button type="button" data-close class="btn quiet" aria-label="关闭">✕</button></header>
+    <div id="mobileDetail"></div>
+  </dialog>
+  <dialog id="compareDialog" class="sheet comparison" aria-labelledby="compareTitle">
+    <header class="dialog-top"><div><div class="eyebrow">02 / SIDE BY SIDE</div><h2 id="compareTitle">素材对比</h2></div><button type="button" data-close class="btn quiet" aria-label="关闭">✕</button></header>
+    <div id="compareBody"></div>
+  </dialog>
+  <p class="sr-only" role="status" id="announcement"></p>
 </body>
 </html>

@@ -4,84 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef2f3">
   <link rel="icon" href="data:,">
-  <title>QianChuan Material Analytics · Material Observation Desk</title>
-  <style>
-    :root { --paper:#f3ede2;--paper-soft:#faf6ee;--ink:#221d18;--ink-2:#5b5146;--ink-3:#8c7f6f;--walnut:#3b261a;--walnut-deep:#24160e;--brass:#b89154;--brass-dark:#846433;--terracotta:#a44d34;--olive:#586647;--line:rgba(59,38,26,.14);--line-strong:rgba(59,38,26,.28);--serif:Georgia,serif;--sans:system-ui,-apple-system,sans-serif;--mono:ui-monospace,Consolas,monospace; }
-    *,*::before,*::after{box-sizing:border-box}
-    html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans)}
-    button,input,select{font-family:inherit;color:inherit}
-    .tnum{font-variant-numeric:tabular-nums}
-    .obs-app{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100vh;width:100vw;overflow:hidden}
-    .masthead{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--paper-soft);border-bottom:1px solid var(--line-strong)}
-    .mast-left{display:flex;align-items:baseline;gap:12px}
-    .mast-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--brass-dark)}
-    .mast-title{margin:0;font-family:var(--serif);font-size:23px;font-weight:400;color:var(--walnut-deep)}
-    .mast-right{display:flex;align-items:center;gap:10px}
-    .lang-seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:2px;overflow:hidden}
-    .lang-seg a{padding:4px 9px;font-family:var(--mono);font-size:11px;text-decoration:none;color:var(--ink-2)}
-    .lang-seg a[aria-current="true"]{background:var(--walnut);color:var(--paper-soft)}
-    .repo-link{font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
-    .ribbon{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:9px 20px;border-bottom:1px solid var(--line)}
-    .kpi-ribbon,.filter-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-    .kpi-lbl{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-right:5px}
-    .kpi-num{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--walnut-deep)}
-    .ctrl,.btn{height:28px;padding:0 9px;border:1px solid var(--line-strong);border-radius:2px;background:var(--paper-soft);font-size:11px}
-    .btn{cursor:pointer}.btn.is-solid{background:var(--walnut);border-color:var(--walnut);color:var(--paper-soft)}
-    .split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(350px,1fr);min-height:0;overflow:hidden}
-    .pane{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-    .pane+.pane{border-left:1px solid var(--line)}
-    .pane-head{display:flex;justify-content:space-between;padding:10px 18px 8px;border-bottom:1px solid var(--line);background:rgba(250,246,238,.55)}
-    .pane-title{font-size:12px;font-weight:600;color:var(--walnut-deep)}.pane-code{font-family:var(--mono);font-size:10px;color:var(--ink-3)}
-    .scatter-stage{flex:1;padding:14px 18px;display:flex;min-height:0}
-    .scatter-svg{flex:1;width:100%;height:100%;background:#faf6ee;border:1px solid var(--line-strong)}
-    .inspector-box{padding:12px 16px;border-bottom:1px solid var(--line-strong);background:#fcf9f2;font-size:12px}
-    .ledger-scroll{flex:1;overflow-y:auto;padding:0 14px 12px}
-    .ledger-table{width:100%;border-collapse:collapse;font-size:11.5px}
-    .ledger-table th{position:sticky;top:0;background:var(--paper);text-align:left;font-family:var(--mono);font-size:10px;color:var(--ink-3);padding:8px 6px 6px;border-bottom:1px solid var(--line-strong)}
-    .ledger-table td{padding:7px 6px;border-bottom:1px solid var(--line);cursor:pointer}
-    .ledger-table tr.is-selected td{background:rgba(184,145,84,.16);font-weight:600}
-  </style>
+  <link rel="stylesheet" href="signal-map.css">
+  <title>QianChuan Material Analytics · Signal Map</title>
+  <script src="signal-map.js" defer></script>
 </head>
 <body>
-  <div class="obs-app">
-    <header class="masthead"><div class="mast-left"><span class="mast-kicker">ANALYTICS · OBSERVATION DESK</span><h1 class="mast-title">QianChuan Material Analytics</h1></div><div class="mast-right"><div class="lang-seg"><a href="./">中文</a><a href="en.html" aria-current="true">EN</a></div><a href="https://github.com/rizetngan/qianchuan-material-analytics" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a></div></header>
-    <section class="ribbon"><div class="kpi-ribbon tnum" id="kpiRibbon"></div><div class="filter-strip"><select id="kind" class="ctrl"><option value="">All Types</option><option>Pain</option><option>Review</option><option>Scene</option><option>Feature</option></select><select id="sort" class="ctrl"><option value="cost">Sort: Spend</option><option value="roi">Sort: ROI</option></select><button type="button" id="export" class="btn is-solid">Export CSV</button></div></section>
-    <main class="split">
-      <section class="pane"><div class="pane-head"><span class="pane-title">Spend × ROI Four-Quadrant Scatter (36 Samples)</span><span class="pane-code tnum" id="avgLabel"></span></div><div class="scatter-stage"><svg id="scatterSvg" class="scatter-svg" viewBox="0 0 720 390"></svg></div></section>
-      <aside class="pane"><div class="pane-head"><span class="pane-title">Material Ledger</span><span class="pane-code tnum" id="rowCount"></span></div><div class="inspector-box" id="inspectorBox"></div><div class="ledger-scroll"><table class="ledger-table"><thead><tr><th>ID</th><th>Creative</th><th>Type</th><th>Spend</th><th>ROI</th></tr></thead><tbody id="rowsBody"></tbody></table></div></aside>
-    </main>
-  </div>
-  <script>
-    const TYPES = ['Pain', 'Review', 'Scene', 'Feature'];
-    const COLS = { Pain: '#a44d34', Review: '#3b261a', Scene: '#586647', Feature: '#b89154' };
-    const PRODS = ['Tumbler', 'Umbrella', 'Organizer'];
-    const DATA = Array.from({ length: 36 }, (_, i) => { const cost = 400 + (i * 137) % 3300; const roi = 1.05 + ((i * 53) % 260) / 100; return { id: 'M' + String(i + 1).padStart(3, '0'), name: `${TYPES[i % 4]} · ${PRODS[i % 3]} #${i + 1}`, type: TYPES[i % 4], cost, gmv: Math.round(cost * roi) }; });
-    const state = { kind: '', sort: 'cost', selectedId: 'M001' };
-    const sum = (a, k) => a.reduce((s, r) => s + r[k], 0);
-    function render() {
-      const shown = DATA.filter(r => !state.kind || r.type === state.kind).sort((a, b) => state.sort === 'roi' ? (b.gmv / b.cost) - (a.gmv / a.cost) : b.cost - a.cost);
-      const c = sum(shown, 'cost'), g = sum(shown, 'gmv'), wRoi = c ? g / c : 2;
-      document.getElementById('kpiRibbon').innerHTML = `<span><span class="kpi-lbl">SPEND</span><span class="kpi-num">¥${c.toLocaleString()}</span></span><span><span class="kpi-lbl">GMV</span><span class="kpi-num">¥${g.toLocaleString()}</span></span><span><span class="kpi-lbl">WEIGHTED ROI</span><span class="kpi-num">${wRoi.toFixed(2)}</span></span>`;
-      document.getElementById('avgLabel').textContent = `AVG ROI ${wRoi.toFixed(2)}`;
-      document.getElementById('rowCount').textContent = `${shown.length} ITEMS`;
-      const sx = v => 56 + (v / 3900) * 630, sy = v => 348 - (v / 4) * 308;
-      let svg = `<line x1="56" y1="${sy(wRoi)}" x2="686" y2="${sy(wRoi)}" stroke="#b89154" stroke-dasharray="5 4"/><line x1="${sx(1850)}" y1="40" x2="${sx(1850)}" y2="348" stroke="#b89154" stroke-dasharray="5 4"/>`;
-      for (const r of shown) { const sel = r.id === state.selectedId; svg += `<circle cx="${sx(r.cost)}" cy="${sy(r.gmv / r.cost)}" r="${sel ? 7 : 5.5}" fill="${COLS[r.type]}" stroke="#faf6ee" data-id="${r.id}" style="cursor:pointer"/>`; }
-      const sc = document.getElementById('scatterSvg'); sc.innerHTML = svg;
-      sc.querySelectorAll('[data-id]').forEach(el => el.onclick = () => { state.selectedId = el.dataset.id; render(); });
-      const sel = shown.find(r => r.id === state.selectedId) || shown[0];
-      document.getElementById('inspectorBox').innerHTML = sel ? `<strong>${sel.id} · ${sel.name}</strong> — Spend ¥${sel.cost} · GMV ¥${sel.gmv} · ROI ${(sel.gmv / sel.cost).toFixed(2)}` : '';
-      const tb = document.getElementById('rowsBody');
-      tb.innerHTML = shown.map(r => `<tr class="${r.id === state.selectedId ? 'is-selected' : ''}" data-row="${r.id}"><td class="tnum">${r.id}</td><td>${r.name}</td><td>${r.type}</td><td class="tnum">${r.cost}</td><td class="tnum">${(r.gmv / r.cost).toFixed(2)}</td></tr>`).join('');
-      tb.querySelectorAll('[data-row]').forEach(tr => tr.onclick = () => { state.selectedId = tr.dataset.row; render(); });
-      window.__lastShown = shown;
-    }
-    document.getElementById('kind').onchange = e => { state.kind = e.target.value; render(); };
-    document.getElementById('sort').onchange = e => { state.sort = e.target.value; render(); };
-    document.getElementById('export').onclick = () => { const a = document.createElement('a'); a.download = 'materials.csv'; a.href = URL.createObjectURL(new Blob(['ID,Name,Type,Cost,GMV\n' + (window.__lastShown || []).map(r => [r.id, r.name, r.type, r.cost, r.gmv].join(',')).join('\n')], { type: 'text/csv' })); a.click(); };
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' && window.parent !== window) window.parent.postMessage({ type: 'rizet-demo-close' }, '*'); });
-    render();
-  </script>
+  <a class="skip-link" href="#workspace">Skip to material analytics</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="en.html" aria-label="QianChuan Material Analytics">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h20M16 6v20" stroke="currentColor" opacity=".45"/><circle cx="11" cy="20" r="2" fill="currentColor"/><circle cx="20.5" cy="10.5" r="2.5" fill="currentColor"/><circle cx="23" cy="19" r="1.5" fill="currentColor"/></svg>
+        <span><strong>SIGNAL MAP</strong><small>QIANCHUAN MATERIAL ANALYTICS</small></span>
+      </a>
+      <div class="mast-right">
+        <nav class="lang" aria-label="Language"><a href="./" lang="zh-CN">中文</a><a href="en.html" aria-current="page" lang="en">EN</a></nav>
+        <a href="https://github.com/rizetngan/qianchuan-material-analytics" target="_blank" rel="noopener" class="repo-link">GitHub <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap workspace" id="workspace">
+    <section class="intro">
+      <div><div class="eyebrow"><span class="live-dot"></span>QIANCHUAN ANALYTICS / 36 SAMPLE CREATIVES</div><h1>Material Signal Map</h1><p>Read the relationship between spend and return, then investigate the creative behind each signal.</p></div>
+      <button id="export" class="btn primary" type="button"><span aria-hidden="true">↓</span> Export CSV</button>
+    </section>
+    <dl class="kpis" id="kpiRibbon" aria-label="Metrics for the current filters"></dl>
+    <section class="tools" aria-label="Filters">
+      <div class="tool-summary"><span class="eyebrow">SCOPE</span><button type="button" id="filterToggle" class="btn filter-toggle" aria-expanded="false" aria-controls="filterStrip">Filters <span id="filterCount"></span></button></div>
+      <div class="filter-strip" id="filterStrip">
+        <select id="account" class="ctrl" aria-label="Account" ></select>
+        <select id="kind" class="ctrl" aria-label="Creative type"></select>
+        <input id="query" class="ctrl" type="search" aria-label="Search creative, product or ID" placeholder="Search creative, product or ID">
+        <select id="sort" class="ctrl" aria-label="Sort"></select>
+        <button id="clear" class="btn quiet" type="button">Reset</button>
+      </div>
+      <button id="compareOpen" class="btn compare-toggle" type="button" aria-haspopup="dialog">Compare <span id="compareCount">0 / 2</span></button>
+    </section>
+    <div class="split">
+      <section class="map" aria-labelledby="mapTitle">
+        <header class="map-head">
+          <div><div class="eyebrow">01 / SIGNAL FIELD</div><h2 id="mapTitle">Spend × ROI</h2></div>
+          <button type="button" class="btn quiet" id="clearSelection" hidden>Clear selection</button>
+        </header>
+        <div class="quad-tabs" id="quadTabs" aria-label="Quadrant filter"></div>
+        <div class="scatter-stage">
+          <svg id="scatterSvg" class="scatter-svg" role="group" aria-labelledby="mapTitle"></svg>
+          <span id="chartEmpty" class="chart-empty" hidden>No creatives match the current filters</span>
+        </div>
+        <div class="chart-foot"><span>Each point represents a creative. Select it to review its script.</span><span id="avgCrossLabel"></span></div>
+        <div class="breakdown">
+          <div class="breakdown-head"><span class="eyebrow">BREAKDOWN BY TYPE</span><span>Select a type to filter the chart and ledger</span></div>
+          <div class="type-strip" id="typeStrip"></div>
+        </div>
+      </section>
+      <aside class="evidence" aria-labelledby="evidenceTitle">
+        <div id="desktopDetail">
+          <section class="details" id="inspectorBox" aria-labelledby="evidenceTitle"></section>
+        </div>
+        <section class="ledger" aria-labelledby="ledgerTitle">
+          <header class="ledger-head"><h2 id="ledgerTitle">Material ledger</h2><span id="rowCount" class="eyebrow"></span></header>
+          <div class="ledger-scroll" id="ledgerScroll">
+            <table class="ledger-table">
+              <thead><tr><th scope="col">Creative</th><th scope="col">Spend</th><th scope="col">ROI</th><th scope="col">Status</th></tr></thead>
+              <tbody id="rowsBody"></tbody>
+            </table>
+            <ul class="ledger-list" id="ledgerList"></ul>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <footer class="site-foot"><span>Sample data. Quadrants help triage; check the creative and business context before making spend decisions.</span><span>SIGNAL MAP / QIANCHUAN</span></footer>
+  </main>
+
+  <dialog id="detailDialog" class="sheet" aria-labelledby="evidenceTitle">
+    <header class="dialog-top"><span class="eyebrow">CREATIVE EVIDENCE</span><button type="button" data-close class="btn quiet" aria-label="Close">✕</button></header>
+    <div id="mobileDetail"></div>
+  </dialog>
+  <dialog id="compareDialog" class="sheet comparison" aria-labelledby="compareTitle">
+    <header class="dialog-top"><div><div class="eyebrow">02 / SIDE BY SIDE</div><h2 id="compareTitle">Compare</h2></div><button type="button" data-close class="btn quiet" aria-label="Close">✕</button></header>
+    <div id="compareBody"></div>
+  </dialog>
+  <p class="sr-only" role="status" id="announcement"></p>
 </body>
 </html>
